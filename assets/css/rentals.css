@@ -1,0 +1,99 @@
+/* =====================================================================
+   Rentals, bridal, lookbook, reels, about, contact, wishlist, FAQ,
+   privacy and 404 page styles
+   ===================================================================== */
+
+/* ---------- Rentals page ---------- */
+.rent-why { display: grid; gap: 2rem; }
+@media (min-width: 900px) { .rent-why { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+.rent-why article { display: grid; gap: .8rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.rent-why h3 { font-size: 1.8rem; color: var(--burgundy); }
+.rent-why p { color: var(--ink-soft); }
+.rent-why .rw-icon { width: 36px; height: 36px; color: var(--gold-antique); }
+.share-list { list-style: none; padding: 0; display: grid; gap: .9rem; margin-top: 1.6rem; }
+.share-list li { display: flex; gap: .9rem; align-items: baseline; color: var(--ivory-soft); }
+.share-list li span { font-family: var(--font-display); font-style: italic; color: var(--gold); min-width: 1.6rem; }
+
+/* ---------- Bridal page ---------- */
+.bridal-quote { text-align: center; max-width: 980px; margin-inline: auto; }
+.bridal-quote blockquote { font-family: var(--font-display); font-weight: 300; font-size: clamp(2rem, 1.4rem + 2.6vw, 4rem); line-height: 1.12; color: var(--burgundy); }
+.bridal-quote blockquote em { color: var(--gold-antique); }
+.bridal-trio { display: grid; gap: 1.2rem; }
+@media (min-width: 800px) { .bridal-trio { grid-template-columns: 1fr 1.3fr 1fr; align-items: center; } }
+.bridal-trio .media:nth-child(2) { aspect-ratio: 3 / 4; }
+.bridal-trio .media { aspect-ratio: 4 / 5; }
+
+/* ---------- Lookbook page ---------- */
+.lookbook-intro { padding-bottom: 0; }
+.look-list { display: grid; gap: 0; }
+.look-tile-grid { display: grid; gap: clamp(1rem, 2vw, 2rem); padding-block: var(--section); }
+@media (min-width: 800px) { .look-tile-grid { grid-template-columns: 1fr 1fr; } }
+.look-tile { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--maroon); }
+.look-tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.look-tile figcaption { position: absolute; left: 1.2rem; bottom: 1.2rem; z-index: 2; color: var(--ivory); font-family: var(--font-display); font-size: 1.6rem; text-shadow: 0 2px 20px rgba(0, 0, 0, .4); pointer-events: none; }
+.look-tile figcaption span { display: block; font-family: var(--font-body); font-size: .65rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+
+/* ---------- Reels page ---------- */
+.reels-toolbar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.reels-jump { display: flex; align-items: center; gap: .6rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ivory-soft); }
+.reels-jump input { width: 5.2rem; min-height: 44px; padding: 0 .6rem; text-align: center; background: transparent; border: 1px solid var(--line-light); color: var(--ivory); cursor: auto; }
+.pagination { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; margin-top: 2rem; }
+.pagination button, .pagination span { min-width: 44px; min-height: 44px; display: grid; place-items: center; font-size: .85rem; border: 1px solid transparent; color: var(--ivory-soft); }
+.pagination button:hover { border-color: var(--line-light); color: var(--ivory); }
+.pagination button[aria-current='page'] { border-color: var(--gold); color: var(--gold); }
+.reels-status { text-align: center; color: var(--ivory-soft); font-size: .9rem; }
+.reels-note { margin-top: 2.5rem; justify-content: center; }
+.reels-page .load-more-wrap .progress-line { background: var(--line-light); }
+.reels-page .load-more-wrap .progress-line i { background: var(--gold); }
+
+/* ---------- About page ---------- */
+.about-pillars { display: grid; gap: 2.4rem; }
+@media (min-width: 900px) { .about-pillars { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+.about-pillars article { display: grid; gap: .9rem; }
+.about-pillars .pillar-num { font-family: var(--font-display); font-style: italic; font-size: 3.4rem; line-height: 1; color: var(--gold-antique); }
+.about-pillars h3 { font-size: 2rem; color: var(--burgundy); }
+.about-pillars p { color: var(--ink-soft); }
+.about-split { display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+@media (min-width: 960px) { .about-split { grid-template-columns: 1fr 1fr; } .about-split--rev > :first-child { order: 2; } }
+.about-split .media { aspect-ratio: 4 / 5; }
+.pattern-band { height: 90px; color: var(--gold-antique); opacity: .5; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23B8955A' stroke-width='.8'%3E%3Cpath d='M45 8 82 45 45 82 8 45Z'/%3E%3Ccircle cx='45' cy='45' r='12'/%3E%3Cpath d='M45 33c6 6 6 18 0 24-6-6-6-18 0-24Z'/%3E%3C/g%3E%3C/svg%3E") repeat-x center / 90px 90px; }
+
+/* ---------- Contact page ---------- */
+.contact-grid { display: grid; gap: clamp(3rem, 6vw, 6rem); }
+@media (min-width: 1000px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+.contact-lines { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.contact-line { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1.3rem 0; border-bottom: 1px solid var(--line); transition: padding .4s var(--ease-out); }
+a.contact-line:hover { padding-left: .6rem; }
+.contact-line .icon { width: 24px; height: 24px; color: var(--gold-antique); }
+.contact-line strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; color: var(--burgundy); line-height: 1.2; overflow-wrap: anywhere; }
+.contact-line span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.contact-form-wrap { background: var(--pearl); border: 1px solid var(--line); padding: clamp(1.6rem, 4vw, 3rem); }
+.contact-form-wrap h2 { font-size: 2.4rem; color: var(--burgundy); margin-bottom: 1.6rem; }
+
+/* ---------- Wishlist page ---------- */
+.wish-toolbar { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.wish-section + .wish-section { margin-top: 4rem; }
+.wish-section > h2 { font-size: 2.2rem; color: var(--burgundy); margin-bottom: 1.8rem; }
+
+/* ---------- FAQ page ---------- */
+.faq-layout { display: grid; gap: 3rem; }
+@media (min-width: 1000px) { .faq-layout { grid-template-columns: 280px 1fr; gap: 5rem; } }
+.faq-nav { display: grid; gap: .2rem; align-content: start; }
+@media (min-width: 1000px) { .faq-nav { position: sticky; top: calc(var(--header-h-compact) + 2rem); } }
+.faq-nav a { display: flex; justify-content: space-between; min-height: 44px; align-items: center; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 1.3rem; color: var(--burgundy); }
+.faq-nav a:hover { color: var(--gold-antique); }
+.faq-group + .faq-group { margin-top: 4rem; }
+.faq-group h2 { font-size: var(--fs-h3); color: var(--burgundy); margin-bottom: 1.2rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.faq-cta { margin-top: 5rem; padding: clamp(2rem, 4vw, 3.5rem); display: grid; gap: 1.2rem; justify-items: start; }
+
+/* ---------- Privacy ---------- */
+.privacy-body { padding-block: var(--section); }
+.privacy-body .prose h2 { color: var(--burgundy); }
+
+/* ---------- 404 ---------- */
+.error-page { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: calc(var(--header-h) + 3rem) var(--gutter) 4rem; background: var(--burgundy); color: var(--ivory); position: relative; overflow: hidden; }
+.error-page::before { content: ''; position: absolute; inset: 0; background: url('../images/textures/silk-sheen.svg') center / cover; opacity: .8; }
+.error-page > div { position: relative; display: grid; gap: 1.4rem; justify-items: center; }
+.error-code { font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: clamp(8rem, 30vw, 22rem); line-height: .8; color: transparent; -webkit-text-stroke: 1px var(--gold); }
+.error-page h1 { font-size: var(--fs-h2); }
+.error-page p { color: var(--ivory-soft); max-width: 40ch; }

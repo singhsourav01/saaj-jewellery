@@ -1,0 +1,69 @@
+/* =====================================================================
+   Inner-page heroes, collections index, collection page, product browser
+   ===================================================================== */
+
+/* ---------- Editorial page hero (used across inner pages) ---------- */
+.page-hero { position: relative; overflow: hidden; padding: calc(var(--header-h) + clamp(3rem, 7vw, 7rem)) 0 clamp(3rem, 6vw, 6rem); }
+.page-hero--dark { background: var(--burgundy); color: var(--ivory); }
+.page-hero--dark::before { content: ''; position: absolute; inset: 0; background: url('../images/textures/silk-sheen.svg') center / cover; opacity: .8; pointer-events: none; }
+.page-hero--image { min-height: 78svh; display: flex; align-items: flex-end; color: var(--ivory); background: var(--maroon); }
+.page-hero--image .ph-media { position: absolute; inset: 0; }
+.page-hero--image .ph-media img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+.page-hero--image .ph-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43, 5, 14, .85), rgba(43, 5, 14, .35) 55%, rgba(43, 5, 14, .1)), linear-gradient(0deg, rgba(25, 4, 9, .6), transparent 40%); }
+.page-hero .container { position: relative; z-index: 1; }
+.page-hero-grid { display: grid; gap: 2rem; align-items: end; }
+@media (min-width: 960px) { .page-hero-grid { grid-template-columns: 1.4fr 1fr; gap: 4rem; } }
+.page-hero h1 { font-size: var(--fs-h1); margin: 1.2rem 0 0; line-height: .95; }
+.page-hero h1 em { color: var(--gold-antique); }
+.page-hero--dark h1 em, .page-hero--image h1 em { color: var(--gold); }
+.page-hero .lead { margin-top: 1.4rem; }
+.page-hero .breadcrumbs { margin-bottom: 1.6rem; }
+.page-hero-meta { display: grid; gap: 1.4rem; justify-items: start; }
+.page-hero-count { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; color: var(--gold-antique); }
+.page-hero--dark .page-hero-count, .page-hero--image .page-hero-count { color: var(--gold); }
+
+/* ---------- Collection hero with cover ---------- */
+.coll-hero { position: relative; background: var(--burgundy); color: var(--ivory); overflow: hidden; padding-top: var(--header-h); }
+.coll-hero-grid { display: grid; min-height: 72svh; }
+@media (min-width: 960px) { .coll-hero-grid { grid-template-columns: 1fr 1fr; } }
+.coll-hero-copy { padding: clamp(2.5rem, 6vw, 6rem) var(--gutter); display: grid; gap: 1.4rem; align-content: center; position: relative; z-index: 1; }
+.coll-hero-copy h1 { font-size: var(--fs-h1); line-height: .95; }
+.coll-hero-copy p.lead { color: var(--ivory-soft); }
+.coll-hero-media { position: relative; min-height: 50svh; overflow: hidden; }
+.coll-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Product browser (filters + grid) ---------- */
+.browser-bar { position: sticky; top: var(--header-h-compact); z-index: 20; background: rgba(250, 246, 238, .96); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-block: 1px solid var(--line); margin-bottom: clamp(2rem, 4vw, 3.5rem); transition: top .5s var(--ease-out); }
+.header-hidden .browser-bar { top: 0; }
+.browser-bar-inner { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; padding-block: .9rem; }
+.browser-search { position: relative; flex: 1 1 220px; max-width: 360px; display: flex; align-items: center; gap: .6rem; border-bottom: 1px solid var(--line-strong); }
+.browser-search svg { width: 18px; height: 18px; color: var(--gold-antique); flex: none; }
+.browser-search input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; outline: none; font-size: .95rem; cursor: auto; }
+.browser-toggle { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: 0 1rem; border: 1px solid var(--line-strong); font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.browser-toggle .count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 10px; background: var(--burgundy); color: var(--ivory); font-size: .65rem; }
+.browser-sort { display: flex; align-items: center; gap: .6rem; margin-left: auto; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+.browser-sort select { min-height: 44px; border: 0; border-bottom: 1px solid var(--line-strong); background: transparent; font-size: .9rem; letter-spacing: 0; text-transform: none; color: var(--ink); padding-right: .4rem; cursor: pointer; }
+.browser-result { font-size: .85rem; color: var(--ink-soft); }
+.filter-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease-out); }
+.filter-panel.is-open { grid-template-rows: 1fr; }
+.filter-panel > div { overflow: hidden; }
+.filter-groups { display: grid; gap: 1.4rem; padding: .4rem 0 1.4rem; }
+@media (min-width: 900px) { .filter-groups { grid-template-columns: 2fr 1.4fr .8fr; gap: 2.4rem; } }
+.filter-group fieldset { border: 0; padding: 0; margin: 0; }
+.filter-group legend { font-size: .7rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-antique); margin-bottom: .7rem; }
+.chip-row { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip-row .chip { min-height: 36px; font-size: .8rem; }
+.filter-actions { display: flex; justify-content: flex-end; padding-bottom: 1rem; }
+.load-more-wrap { display: grid; justify-items: center; gap: 1rem; margin-top: clamp(3rem, 6vw, 5rem); }
+.load-more-wrap .progress-line { width: 180px; height: 1px; background: var(--line); position: relative; }
+.load-more-wrap .progress-line i { position: absolute; inset: 0; background: var(--burgundy); transform-origin: left; transition: transform .6s var(--ease-out); }
+
+/* ---------- Collections index ---------- */
+.coll-index-intro { display: grid; gap: 2rem; }
+.coll-proposed { margin-top: 3rem; }
+.coll-proposed .badge { margin-bottom: 1rem; }
+
+/* Collection-page reel band */
+.coll-reel-band { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 860px) { .coll-reel-band { grid-template-columns: 300px 1fr; gap: 4rem; } }
+.coll-reel-band .reel-card { max-width: 300px; }

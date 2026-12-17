@@ -1,0 +1,41 @@
+/* =====================================================================
+   Animation initial states
+   ---------------------------------------------------------------------
+   Hidden "before" states apply ONLY when html.anim-ready is present —
+   set by animations.js after GSAP loads. If scripts fail, every element
+   stays visible.
+   ===================================================================== */
+.anim-ready [data-reveal] { opacity: 0; transform: translateY(40px); }
+.anim-ready [data-reveal='fade'] { transform: none; }
+.anim-ready [data-clip] { clip-path: inset(100% 0 0 0); }
+.anim-ready [data-clip='left'] { clip-path: inset(0 100% 0 0); }
+.anim-ready [data-split] .w-inner { display: inline-block; transform: translateY(110%); }
+
+[data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+[data-words] .w { display: inline; }
+
+/* Subtle golden light reflection — runs once when revealed or on hover */
+.sheen { position: relative; overflow: hidden; }
+.sheen::after {
+  content: ''; position: absolute; inset: -20% -60%; z-index: 2; pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 236, 200, .22) 48%, rgba(255, 246, 226, .38) 50%, rgba(255, 236, 200, .22) 52%, transparent 60%);
+  transform: translateX(-60%); opacity: 0;
+}
+.sheen.is-sheened::after, .sheen:hover::after { animation: sheen 1.6s var(--ease-soft) 1; }
+@keyframes sheen { 0% { transform: translateX(-60%); opacity: 1; } 100% { transform: translateX(60%); opacity: 1; } }
+
+/* Magnetic buttons get GPU hints */
+[data-magnetic] { will-change: transform; }
+
+/* Gold underline drawn on section headings */
+.heading-rule { display: block; width: 0; height: 1px; background: var(--gold-antique); margin-top: 1.4rem; transition: width 1.4s var(--ease-out); }
+.is-in .heading-rule, html:not(.anim-ready) .heading-rule { width: 88px; }
+
+/* Reduced motion: remove decorative motion completely */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .anim-ready [data-reveal], .anim-ready [data-clip], .anim-ready [data-split] .w-inner { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .hero-slide.is-active .hero-media--full img, .hero-slide.is-active .hero-arch img { animation: none; transform: none; }
+  .about-stamp svg, .hotspot::after, .map-card .pin::after, .hero-scroll i::after { animation: none !important; }
+}
+.no-motion [data-reveal], .no-motion [data-clip], .no-motion [data-split] .w-inner { opacity: 1 !important; transform: none !important; clip-path: none !important; }

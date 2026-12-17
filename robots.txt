@@ -1,0 +1,7 @@
+# SAAJ Jewellery — robots.txt
+User-agent: *
+Allow: /
+Disallow: /wishlist.html
+
+# Replace YOUR-DOMAIN once the domain is confirmed (see README → SEO)
+Sitemap: https://YOUR-DOMAIN/sitemap.xml

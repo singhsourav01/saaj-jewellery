@@ -1,0 +1,69 @@
+/* =====================================================================
+   Responsive refinements (mobile-first base lives in each file)
+   Breakpoints tested: 320 · 360 · 375 · 390 · 414 · 768 · 1024 · 1280 ·
+   1366 · 1440 · 1920 · 2560
+   ===================================================================== */
+
+/* Very small phones */
+@media (max-width: 374px) {
+  :root { --gutter: 1rem; }
+  .btn { padding: .85rem 1.1rem; letter-spacing: .14em; font-size: .72rem; }
+  .brand-word { font-size: 1.45rem; letter-spacing: .26em; }
+  .brand-sub { letter-spacing: .5em; font-size: .5rem; }
+  .header-actions .icon-btn { width: 40px; }
+  .hero-content .btn-row { gap: .5rem; }
+  .product-links { flex-direction: column; }
+}
+
+/* Phones */
+@media (max-width: 599px) {
+  .btn-row > .btn { flex: 1 1 auto; }
+  .hero .btn-row > .btn:nth-child(3) { flex-basis: 100%; }
+  .product-grid { gap: 2rem .9rem; }
+  .product-name { font-size: 1.15rem; }
+  .product-links .link-line { font-size: .625rem; letter-spacing: .1em; }
+  .product-card .wish-btn { width: 40px; height: 40px; top: .4rem; right: .4rem; }
+  .float-wa { width: 52px; height: 52px; }
+  .to-top { width: 46px; height: 46px; right: 1.35rem; bottom: calc(1rem + 66px + var(--safe-bottom)); }
+  .section-head { margin-bottom: 2.2rem; }
+  .footer-wordmark { -webkit-text-stroke-width: .6px; }
+  .reel-title-in { font-size: 1rem; }
+  .play-btn { width: 50px; height: 50px; }
+  .reel-meta .reel-h { font-size: 1.05rem; }
+}
+
+/* Tablets */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-content > * { max-width: 560px; }
+  .hero-media--frame { padding-right: 3rem; }
+  .hero-arch { height: 52svh; }
+}
+
+/* Large desktop */
+@media (min-width: 1920px) {
+  :root { --maxw: 1720px; }
+  body { font-size: 1.125rem; }
+}
+@media (min-width: 2400px) {
+  :root { --maxw: 2100px; --gutter: 6rem; }
+  html { font-size: 118%; }
+}
+
+/* Short landscape screens */
+@media (max-height: 560px) and (orientation: landscape) {
+  .hero, .sig-pin, .look-scene { min-height: 560px; }
+  .hero-content { justify-content: center; padding-bottom: 5rem; }
+}
+
+/* Touch devices: no hover-only affordances */
+@media (hover: none) {
+  .coll-media::after { display: none; }
+  .product-card:hover .img-primary { transform: none; }
+  .product-card:hover .img-secondary { opacity: 0; }
+}
+
+/* Print */
+@media print {
+  .site-header, .site-footer, .float-wa, .to-top, .preloader, .page-curtain, .scroll-progress, .mobile-nav, .search-overlay { display: none !important; }
+  body { background: #fff; color: #000; }
+}
